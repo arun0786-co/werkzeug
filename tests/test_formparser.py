@@ -78,7 +78,8 @@ class TestFormParser:
             method="POST",
         ) as req:
             req.max_form_memory_size = 7
-            pytest.raises(RequestEntityTooLarge, lambda: req.form["foo"])
+            with pytest.raises(RequestEntityTooLarge):
+                req.form["foo"]
 
         with Request.from_values(
             data=data,
