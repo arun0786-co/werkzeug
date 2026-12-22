@@ -361,7 +361,8 @@ def test_type_forcing():
         assert response.content_type == "text/html"
 
     # without env, no arbitrary conversion
-    pytest.raises(TypeError, SpecialResponse.force_type, wsgi_application)
+    with pytest.raises(TypeError):
+        SpecialResponse.force_type(wsgi_application)
 
 
 def test_accept():
