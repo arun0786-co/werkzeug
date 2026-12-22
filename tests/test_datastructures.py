@@ -737,7 +737,8 @@ class TestCallbackDict:
             # read-only methods
             dct["a"]
             dct.get("a")
-            pytest.raises(KeyError, lambda: dct["x"])
+            with pytest.raises(KeyError):
+                dct["x"]
             assert "a" in dct
             list(iter(dct))
             dct.copy()
