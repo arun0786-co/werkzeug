@@ -623,9 +623,12 @@ def test_shallow_mode():
         shallow=True,
     )
     assert request.args["foo"] == "bar"
-    pytest.raises(RuntimeError, lambda: request.stream)
-    pytest.raises(RuntimeError, lambda: request.data)
-    pytest.raises(RuntimeError, lambda: request.form)
+    with pytest.raises(RuntimeError):
+        request.stream
+    with pytest.raises(RuntimeError):
+        request.data
+    with pytest.raises(RuntimeError):
+        request.form
 
 
 def test_form_parsing_failed():
