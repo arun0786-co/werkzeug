@@ -52,7 +52,8 @@ class TestFormParser:
             method="POST",
         )
         req.max_content_length = 4
-        pytest.raises(RequestEntityTooLarge, lambda: req.form["foo"])
+        with pytest.raises(RequestEntityTooLarge):
+            req.form["foo"]
         # content-length was set, so request could exit early without reading anything
         assert input_stream.read() == b"foo=123456"
 
