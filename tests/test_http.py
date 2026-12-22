@@ -42,7 +42,8 @@ class TestHTTPUtility:
             "text/html;q=0.9,text/plain;q=0.8,"
             "image/png,*/*;q=0.5",
         )
-        pytest.raises(ValueError, lambda: a["missing"])
+        with pytest.raises(ValueError):
+            a["missing"]
         assert a["image/png"] == 1
         assert a["text/plain"] == 0.8
         assert a["foo/bar"] == 0.5
