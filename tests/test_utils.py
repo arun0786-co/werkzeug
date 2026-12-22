@@ -180,8 +180,10 @@ def test_import_string():
     assert (
         utils.import_string("werkzeug.debug.DebuggedApplication") is DebuggedApplication
     )
-    pytest.raises(ImportError, utils.import_string, "XXXXXXXXXXXXXXXX")
-    pytest.raises(ImportError, utils.import_string, "datetime.XXXXXXXXXX")
+    with pytest.raises(ImportError):
+        utils.import_string("XXXXXXXXXXXXXXXX")
+    with pytest.raises(ImportError):
+        utils.import_string("datetime.XXXXXXXXXX")
 
 
 def test_import_string_provides_traceback(tmpdir, monkeypatch):
