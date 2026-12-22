@@ -1216,7 +1216,8 @@ def test_implicit_head():
     )
     adapter = url_map.bind("example.org")
     assert adapter.match("/get", method="HEAD") == ("a", {})
-    pytest.raises(MethodNotAllowed, adapter.match, "/post", method="HEAD")
+    with pytest.raises(MethodNotAllowed):
+        adapter.match("/post", method="HEAD")
 
 
 def test_pass_str_as_router_methods():
