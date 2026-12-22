@@ -233,8 +233,10 @@ def test_strict_slashes_redirect():
     assert adapter.match("/bar/", method="GET") == ("get", {})
 
     # Check if exceptions are correct
-    pytest.raises(r.RequestRedirect, adapter.match, "/bar", method="GET")
-    pytest.raises(MethodNotAllowed, adapter.match, "/bar/", method="POST")
+    with pytest.raises(r.RequestRedirect):
+        adapter.match("/bar", method="GET")
+    with pytest.raises(MethodNotAllowed):
+        adapter.match("/bar/", method="POST")
 
 
 def test_strict_slashes_leaves_dont_consume():
