@@ -95,7 +95,8 @@ class TestFormParser:
             method="POST",
         ) as req:
             req.max_form_parts = 1
-            pytest.raises(RequestEntityTooLarge, lambda: req.form["foo"])
+            with pytest.raises(RequestEntityTooLarge):
+                req.form["foo"]
 
     def test_urlencoded_no_max(self) -> None:
         r = Request.from_values(method="POST", data={"a": 1, "b": 2})
