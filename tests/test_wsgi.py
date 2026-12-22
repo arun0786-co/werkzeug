@@ -78,7 +78,8 @@ def test_limited_stream():
     data = io.BytesIO(b"123456")
     stream = RaisingLimitedStream(data, 3)
     assert stream.read() == b"123"
-    pytest.raises(BadRequest, stream.read)
+    with pytest.raises(BadRequest):
+        stream.read()
 
     data = io.BytesIO(b"123456")
     stream = RaisingLimitedStream(data, 3)
