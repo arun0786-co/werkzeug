@@ -581,7 +581,8 @@ def test_dispatch():
     assert dispatch("/").data == b"('root', {})"
     assert dispatch("/foo").status_code == 308
     raise_this = NotFound()
-    pytest.raises(NotFound, lambda: dispatch("/bar"))
+    with pytest.raises(NotFound):
+        dispatch("/bar")
     assert dispatch("/bar", True).status_code == 404
 
 
