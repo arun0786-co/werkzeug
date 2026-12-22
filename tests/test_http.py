@@ -26,7 +26,8 @@ class TestHTTPUtility:
         assert list(a.values()) == ["en-us", "ru"]
         assert a.best == "en-us"
         assert a.find("ru") == 1
-        pytest.raises(ValueError, a.index, "de")
+        with pytest.raises(ValueError):
+            a.index("de")
         assert a.to_header() == "en-us,ru;q=0.5"
 
     def test_accept_parameter_with_space(self):
