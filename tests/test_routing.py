@@ -412,7 +412,8 @@ def test_basic_building():
     assert adapter.build("barf", {"bazf": 0.815}) == "http://example.org/bar/0.815"
     assert adapter.build("barp", {"bazp": "la/di"}) == "http://example.org/bar/la/di"
     assert adapter.build("blah", {}) == "/hehe"
-    pytest.raises(r.BuildError, lambda: adapter.build("urks"))
+    with pytest.raises(r.BuildError):
+        adapter.build("urks")
 
     adapter = map.bind("example.org", "/test", subdomain="blah")
     assert adapter.build("index", {}) == "http://example.org/test/"
