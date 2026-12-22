@@ -369,12 +369,14 @@ class TestMultiPart:
             return parser.parse(stream, boundary, content_length)
 
         data = b"--foo\r\n\r\nHello World\r\n--foo--"
-        pytest.raises(ValueError, parse_multipart, io.BytesIO(data), b"foo", len(data))
+        with pytest.raises(ValueError):
+            parse_multipart(io.BytesIO(data), b"foo", len(data))
 
         data = (
             b"--foo\r\nContent-Disposition: form-field; name=foo\r\n\r\nHello World\r\n"
         )
-        pytest.raises(ValueError, parse_multipart, io.BytesIO(data), b"foo", len(data))
+        with pytest.raises(ValueError):
+            parse_multipart(io.BytesIO(data), b"foo", len(data))
 
     def test_empty_multipart(self) -> None:
         with Request.from_values(
