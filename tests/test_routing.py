@@ -142,7 +142,8 @@ def test_merge_slashes_match():
     assert adapter.match("/no//merge")[0] == "no_merge"
 
     assert adapter.match("/no/merging")[0] == "no_merging"
-    pytest.raises(NotFound, lambda: adapter.match("/no//merging"))
+    with pytest.raises(NotFound):
+        adapter.match("/no//merging")
 
 
 @pytest.mark.parametrize(
