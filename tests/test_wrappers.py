@@ -150,11 +150,16 @@ def test_url_request_descriptors_hosts():
 
     req = wrappers.Request.from_values("/bar?foo=baz", "http://example.com/test")
     req.trusted_hosts = ["example.org"]
-    pytest.raises(SecurityError, lambda: req.url)
-    pytest.raises(SecurityError, lambda: req.base_url)
-    pytest.raises(SecurityError, lambda: req.url_root)
-    pytest.raises(SecurityError, lambda: req.host_url)
-    pytest.raises(SecurityError, lambda: req.host)
+    with pytest.raises(SecurityError):
+        req.url
+    with pytest.raises(SecurityError):
+        req.base_url
+    with pytest.raises(SecurityError):
+        req.url_root
+    with pytest.raises(SecurityError):
+        req.host_url
+    with pytest.raises(SecurityError):
+        req.host
 
 
 def test_authorization():
