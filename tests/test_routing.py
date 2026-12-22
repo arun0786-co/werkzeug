@@ -377,7 +377,8 @@ def test_environ_defaults():
     assert a.match("/foo") == ("foo", {})
     assert a.match() == ("foo", {})
     assert a.match("/bar") == ("bar", {})
-    pytest.raises(NotFound, a.match, "/bars")
+    with pytest.raises(NotFound):
+        a.match("/bars")
 
 
 def test_environ_nonascii_pathinfo():
@@ -385,7 +386,8 @@ def test_environ_nonascii_pathinfo():
     a = m.bind_to_request(Request.from_values("/лошадь"))
     assert a.match("/") == ("index", {})
     assert a.match("/лошадь") == ("horse", {})
-    pytest.raises(NotFound, a.match, "/барсук")
+    with pytest.raises(NotFound):
+        a.match("/барсук")
 
 
 def test_basic_building():
