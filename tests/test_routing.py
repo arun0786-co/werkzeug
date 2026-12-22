@@ -33,8 +33,11 @@ def test_basic_routing():
     assert adapter.match("/") == ("index", {})
     assert adapter.match("/foo") == ("foo", {})
     assert adapter.match("/bar/") == ("bar", {})
-    pytest.raises(r.RequestRedirect, lambda: adapter.match("/bar"))
-    pytest.raises(NotFound, lambda: adapter.match("/blub"))
+    with pytest.raises(r.RequestRedirect):
+        adapter.match("/bar")
+
+    with pytest.raises(NotFound):
+        adapter.match("/blub")
 
     adapter = map.bind("example.org", "/", url_scheme="ws")
     assert adapter.match("/") == ("indexws", {})
