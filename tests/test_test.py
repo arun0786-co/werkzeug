@@ -446,9 +446,8 @@ def test_follow_external_redirect_on_same_subdomain():
 
     # check that this does not work for real external domains
     env = create_environ("/", base_url="http://localhost")
-    pytest.raises(
-        RuntimeError, lambda: c.get(environ_overrides=env, follow_redirects=True)
-    )
+    with pytest.raises(RuntimeError):
+        c.get(environ_overrides=env, follow_redirects=True)
 
     # check that subdomain redirects fail if no `allow_subdomain_redirects` is applied
     c = Client(external_subdomain_redirect_demo_app)
