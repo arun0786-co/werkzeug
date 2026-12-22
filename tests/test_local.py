@@ -78,8 +78,10 @@ def test_basic_local_asyncio():
         del ns.foo
 
     delfoo()
-    pytest.raises(AttributeError, lambda: ns.foo)
-    pytest.raises(AttributeError, delfoo)
+    with pytest.raises(AttributeError):
+        _ = ns.foo
+    with pytest.raises(AttributeError):
+        delfoo()
 
     local.release_local(ns)
 
