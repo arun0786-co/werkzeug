@@ -222,7 +222,8 @@ def test_strict_slashes_redirect():
     # Check if exceptions are correct
     with pytest.raises(r.RequestRedirect):
         adapter.match("/bar", method="GET")
-    pytest.raises(MethodNotAllowed, adapter.match, "/bar/", method="POST")
+    with pytest.raises(MethodNotAllowed):
+        adapter.match("/bar/", method="POST")
 
     # Check what happens when only slash route is defined
     map = r.Map([r.Rule("/bar/", endpoint="get", methods=["GET"])])
