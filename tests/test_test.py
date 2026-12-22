@@ -685,7 +685,8 @@ def test_run_wsgi_app_closing_iterator():
         assert status == "200 OK"
         assert list(headers) == [("Content-Type", "text/plain")]
         assert next(app_iter) == "bar"
-        pytest.raises(StopIteration, partial(next, app_iter))
+        with pytest.raises(StopIteration):
+            partial(next, app_iter)()
     finally:
         app_iter.close()
 
