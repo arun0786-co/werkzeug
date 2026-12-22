@@ -90,7 +90,8 @@ def test_limited_stream():
     assert stream.tell() == 2
     assert stream.read(1) == b"3"
     assert stream.tell() == 3
-    pytest.raises(BadRequest, stream.read)
+    with pytest.raises(BadRequest):
+        stream.read()
 
     data = io.BytesIO(b"123456\nabcdefg")
     stream = wsgi._LimitedStream(data, 9)
