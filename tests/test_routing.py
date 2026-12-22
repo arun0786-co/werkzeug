@@ -524,7 +524,8 @@ def test_path():
     adapter = map.bind("example.org", "/")
 
     assert adapter.match("/") == ("page", {"name": "FrontPage"})
-    pytest.raises(r.RequestRedirect, lambda: adapter.match("/FrontPage"))
+    with pytest.raises(r.RequestRedirect):
+        adapter.match("/FrontPage")
     assert adapter.match("/Special") == ("special", {})
     assert adapter.match("/2007") == ("year", {"year": 2007})
     assert adapter.match("/Some:foo") == ("foopage", {"name": "Some"})
