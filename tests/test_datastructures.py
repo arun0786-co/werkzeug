@@ -763,9 +763,11 @@ class TestCallbackDict:
             dct.clear()
             dct |= {}
         with assert_calls(0, "callback triggered by failed del"):
-            pytest.raises(KeyError, lambda: dct.__delitem__("x"))
+            with pytest.raises(KeyError):
+                dct.__delitem__("x")
         with assert_calls(0, "callback triggered by failed pop"):
-            pytest.raises(KeyError, lambda: dct.pop("x"))
+            with pytest.raises(KeyError):
+                dct.pop("x")
 
 
 class TestCacheControl:
