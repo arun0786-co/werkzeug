@@ -471,7 +471,8 @@ def test_defaults():
     adapter = map.bind("example.org", "/")
 
     assert adapter.match("/foo/") == ("foo", {"page": 1})
-    pytest.raises(r.RequestRedirect, lambda: adapter.match("/foo/1"))
+    with pytest.raises(r.RequestRedirect):
+        adapter.match("/foo/1")
     assert adapter.match("/foo/2") == ("foo", {"page": 2})
     assert adapter.build("foo", {}) == "/foo/"
     assert adapter.build("foo", {"page": 1}) == "/foo/"
