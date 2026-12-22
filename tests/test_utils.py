@@ -160,7 +160,8 @@ def test_environ_property():
     def test_assign():
         a.read_only = "something"
 
-    pytest.raises(AttributeError, test_assign)
+    with pytest.raises(AttributeError):
+        test_assign()
     assert a.number == 42
     assert a.broken_number is None
     assert a.date is None
